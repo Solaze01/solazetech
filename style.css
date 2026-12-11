@@ -193,8 +193,8 @@
 }
 @media(max-width:360px){
   .portrait-tech-logo{width:24px;height:24px}
-  .portrait-tech-logo-n8n,.portrait-tech-logo-sheets{left:calc(50% - 164px)}
-  .portrait-tech-logo-github,.portrait-tech-logo-telegram{right:calc(50% - 164px)}
+  .portrait-tech-logo-n8n,.portrait-tech-logo-sheets{left:max(6px,calc(50% - 164px))}
+  .portrait-tech-logo-github,.portrait-tech-logo-telegram{right:max(6px,calc(50% - 164px))}
   .portrait-tech-logo-python{top:-30px;left:calc(50% - 12px)}
 }
 @media(prefers-reduced-motion:reduce){.portrait-tech-logo{animation:none}}
@@ -262,3 +262,14 @@ html{scroll-padding-top:82px}
   .project-feature-copy h3{font-size:clamp(29px,7.5vw,38px)}
   .project-card-copy h3{font-size:26px}
 }
+
+/* Give the service strip a clear pause after the hero and structure its audience copy. */
+.service-strip{margin-top:clamp(26px,3vw,40px)}
+.about-copy{display:grid;gap:18px;max-width:660px}
+.about-copy .about-lead{margin:0;color:var(--ink);font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.55}
+.audience-frictions{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.audience-frictions li{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.audience-frictions li>span{padding-top:2px;color:var(--blue);font:12px "DM Mono",monospace}
+.about-copy .audience-frictions p{margin:0;color:var(--muted);font-size:16px;line-height:1.65}
+.about-copy .about-audience-note{margin:0;padding-left:14px;border-left:2px solid var(--blue);color:var(--muted);font-size:14px;line-height:1.65}
+@media(max-width:700px){.service-strip{margin-top:25px}.about-copy{gap:14px}.audience-frictions li{padding:13px 0}}
