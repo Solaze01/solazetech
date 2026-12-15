@@ -273,3 +273,5 @@ html{scroll-padding-top:82px}
 .about-copy .audience-frictions p{margin:0;color:var(--muted);font-size:16px;line-height:1.65}
 .about-copy .about-audience-note{margin:0;padding-left:14px;border-left:2px solid var(--blue);color:var(--muted);font-size:14px;line-height:1.65}
 @media(max-width:700px){.service-strip{margin-top:25px}.about-copy{gap:14px}.audience-frictions li{padding:13px 0}}
+
+.footer-services{display:flex;flex-wrap:wrap;gap:10px 26px;padding:16px 0;border-bottom:1px solid var(--line)}.footer-services a{color:var(--muted);font-size:13px;font-weight:600;text-decoration:none}.footer-services a:hover{color:var(--blue)}@media(max-width:700px){.footer-services{flex-direction:column;gap:10px}}
