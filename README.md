@@ -1,4 +1,4 @@
-﻿# SolazeTech portfolio
+# SolazeTech portfolio
 
 A responsive static portfolio using `index.html`, `style.css`, and `script.js`.
 
@@ -15,12 +15,12 @@ Open `index.html` in a browser, or serve this folder with `python -m http.server
 - `script.js` handles the mobile menu, theme preference, and current year.
 - `robots.txt` and `sitemap.xml` help search crawlers discover the published portfolio.
 
-The project screenshots link directly to their full-size originals. Their captions describe the evidence visible in each capture; execution and deployment status are left unverified where the images cannot establish them.
+Project demos and captures use sample data. Do not add client results or performance figures unless they are verified and the client has approved publication.
 
 ## Publish
 
 Keep the root `index.html`, `style.css`, `script.js`, and `assets/` together when publishing to GitHub Pages. Verify the published links and images after pushing to the repository serving the portfolio URL.
 
-The canonical portfolio URL and sitemap target `https://solazetech.vercel.app/`. If the production domain changes, update the canonical, Open Graph, social image, structured data, `robots.txt`, and `sitemap.xml` URLs together.
+The canonical portfolio URL is `https://solazetech.com/`. After pushing, verify the production deployment is serving the latest `main` commit and test every booking, demo, email and social link on the live domain.
 
-The contact link uses `mailto:` and does not submit to a backend. The Shopify order operations demo is not listed as completed.
+Booking uses https://cal.com/solaze/quickcall and contact email is hello@solazetech.com.
