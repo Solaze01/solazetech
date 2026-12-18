@@ -71,3 +71,13 @@
   .how-list li{grid-template-columns:40px minmax(0,1fr)}
   .footer-services{flex-direction:column;gap:10px}
 }
+
+/* 2026-12-18 audit fixes: lift CTA and pilot price above the fold */
+.service-hero{padding:clamp(34px,4.5vw,56px) 0 clamp(36px,5vw,56px)}
+.breadcrumb{margin-bottom:20px}
+.service-hero h1{font-size:clamp(40px,4.8vw,64px)}
+.service-lead{margin-top:18px}
+.service-actions{margin-top:24px}
+.service-pilot{margin:20px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
+.service-pilot strong{color:var(--ink)}
+.service-proof{margin-top:14px}
