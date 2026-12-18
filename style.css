@@ -275,3 +275,30 @@ html{scroll-padding-top:82px}
 @media(max-width:700px){.service-strip{margin-top:25px}.about-copy{gap:14px}.audience-frictions li{padding:13px 0}}
 
 .footer-services{display:flex;flex-wrap:wrap;gap:10px 26px;padding:16px 0;border-bottom:1px solid var(--line)}.footer-services a{color:var(--muted);font-size:13px;font-weight:600;text-decoration:none}.footer-services a:hover{color:var(--blue)}@media(max-width:700px){.footer-services{flex-direction:column;gap:10px}}
+
+/* 2026-12-18 audit fixes: hero pilot price, booking card, portrait icons, cropped workflow images */
+.hero-pilot{margin:20px 0 0;color:var(--muted);font-size:15px;line-height:1.6}
+.hero-pilot strong{color:var(--ink)}
+.dark-theme .hero-pilot{color:#c2ccda}
+.dark-theme .hero-pilot strong{color:#fff}
+.hero-stack{margin-top:14px}
+.contact-panel{grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);align-items:center}
+.contact-booking{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);border-radius:18px 4px 18px 4px;padding:clamp(24px,3.4vw,36px)}
+.booking-eyebrow{margin:0 0 12px;color:#dce8ff;font:500 11px "DM Mono",monospace;letter-spacing:.1em}
+.contact-booking h3{margin:0;font:800 clamp(26px,3vw,36px)/1.12 var(--display);letter-spacing:-.04em}
+.contact-booking>p:not(.booking-eyebrow):not(.booking-note){margin:14px 0 22px;color:#dce8ff;font-size:15px;line-height:1.7}
+.booking-note{margin:16px 0 0;color:#dce8ff;font-size:14px}
+.booking-note a{color:#fff;font-weight:700}
+.portrait-orbit-wrap{overflow:visible}
+.portrait-tech-logo-n8n{left:14px}
+.portrait-tech-logo-sheets{left:14px}
+.portrait-tech-logo-github{right:14px}
+.portrait-tech-logo-telegram{right:14px}
+.portrait-tech-logo-python{top:14px}
+.project-feature .project-screen img,.project-card .project-screen img{aspect-ratio:auto;height:auto;background:#1a1a1a}
+@media(max-width:700px){
+  .contact-panel{grid-template-columns:minmax(0,1fr)}
+  .portrait-tech-logo-n8n,.portrait-tech-logo-sheets{left:6px}
+  .portrait-tech-logo-github,.portrait-tech-logo-telegram{right:6px}
+  .portrait-tech-logo-python{top:6px}
+}

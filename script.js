@@ -5,7 +5,6 @@
   const navLinks = document.querySelector('.nav-links');
   const currentYear = document.getElementById('current-year');
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  const contactSection = document.querySelector('#contact');
   let calPromise;
 
   const loadCal = () => {
@@ -55,67 +54,6 @@
       window.Cal.ns.quickcall('ui', { theme: body.classList.contains('dark-theme') ? 'dark' : 'light' });
     }
   };
-
-  const markCalendarUnavailable = () => {
-    const calendar = document.querySelector('.cal-inline-container');
-    calendar?.classList.add('is-unavailable');
-    const loadingMessage = calendar?.querySelector('.cal-loading');
-    if (loadingMessage) loadingMessage.textContent = 'Calendar unavailable right now. Use the booking link below.';
-  };
-
-  const initializeCalInline = () => {
-    const calReady = loadCal();
-    const Cal = window.Cal;
-    if (!Cal.ns?.quickcall) {
-      markCalendarUnavailable();
-      return calReady;
-    }
-    const calendar = document.querySelector('.cal-inline-container');
-    const loadingMessage = calendar?.querySelector('.cal-loading');
-    let calendarTimeout;
-    const frameObserver = calendar ? new MutationObserver(() => {
-      if (calendar.querySelector('iframe')) {
-        calendar.classList.remove('is-unavailable');
-        loadingMessage?.remove();
-        frameObserver.disconnect();
-        window.clearTimeout(calendarTimeout);
-      }
-    }) : null;
-    if (calendar && frameObserver) {
-      frameObserver.observe(calendar, { childList: true, subtree: true });
-      calendarTimeout = window.setTimeout(() => {
-        if (!calendar.querySelector('iframe')) markCalendarUnavailable();
-        frameObserver.disconnect();
-      }, 15000);
-    }
-    Cal.ns.quickcall('inline', {
-      elementOrSelector: '#my-cal-inline-quickcall',
-      config: {
-        layout: 'month_view',
-        useSlotsViewOnSmallScreen: 'true',
-        theme: body.classList.contains('dark-theme') ? 'dark' : 'light'
-      },
-      calLink: 'solaze/quickcall'
-    });
-    Cal.ns.quickcall('ui', { hideEventTypeDetails: false, layout: 'month_view' });
-    if (calendar?.querySelector('iframe')) {
-      calendar.classList.remove('is-unavailable');
-      loadingMessage?.remove();
-      frameObserver?.disconnect();
-      window.clearTimeout(calendarTimeout);
-    }
-    return calReady.catch(markCalendarUnavailable);
-  };
-
-  if (contactSection && 'IntersectionObserver' in window) {
-    const calObserver = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        initializeCalInline();
-        calObserver.disconnect();
-      }
-    }, { rootMargin: '300px 0px' });
-    calObserver.observe(contactSection);
-  } else if (contactSection) initializeCalInline();
 
   document.querySelectorAll('[data-cal-link="solaze/quickcall"]').forEach((link) => {
     link.addEventListener('click', (event) => {
